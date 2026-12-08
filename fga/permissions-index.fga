@@ -1,0 +1,14 @@
+module permissions-index
+
+type pi_team
+  relations
+    define member: [user]
+
+type pi_folder
+  relations
+    define viewer: [user, pi_team#member]
+
+type pi_document
+  relations
+    define parent: [pi_folder]
+    define can_view: viewer from parent
